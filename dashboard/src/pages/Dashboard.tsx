@@ -35,7 +35,9 @@ export function Dashboard() {
   // New Sandbox Form State
   const [newName, setNewName] = useState('')
   const [preset, setPreset] = useState<'standard' | 'high' | 'mini'>('standard')
-  const [workloadScenario, setWorkloadScenario] = useState<'loop' | 'burst' | 'safe' | 'idle'>('loop')
+  const [workloadScenario, setWorkloadScenario] = useState<'loop' | 'burst' | 'safe' | 'idle'>(
+    'loop'
+  )
   const [capUsd, setCapUsd] = useState<string>('0.01')
 
   const {
@@ -163,18 +165,19 @@ export function Dashboard() {
   const frozenCount = sandboxes?.filter((s) => s.state === 'FROZEN').length ?? 0
 
   return (
-    <div className="p-6 sm:p-8 max-w-7xl mx-auto space-y-8">
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="p-6 sm:p-8 lg:p-10 max-w-7xl mx-auto space-y-8">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-rule-frame/70">
         <div>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-ink-primary">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-ink-primary">
             MicroVM Fleet Dashboard
           </h1>
-          <p className="text-sm sm:text-base text-ink-muted mt-1">
-            Create, monitor, and freeze isolated AI agent virtual machines in real time (synced every 1.5s with CLI).
+          <p className="text-sm text-ink-muted mt-1">
+            Monitor, control, and freeze isolated AI agent virtual machines in real time (1.5s CLI
+            live sync).
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             onClick={() => refetchSandboxes()}
@@ -187,7 +190,7 @@ export function Dashboard() {
           <button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="btn-primary text-base px-5"
+            className="btn-primary px-5"
           >
             <Plus className="w-4 h-4" />
             New MicroVM Sandbox
@@ -195,62 +198,83 @@ export function Dashboard() {
         </div>
       </div>
 
-      {/* Clear Web + CLI Live Sync Guide Banner */}
-      <div className="card p-5 bg-surface-elevated/70 border border-rule-frame space-y-3">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <div className="text-sm font-semibold text-ink-primary flex items-center gap-2">
-              <Terminal className="w-4 h-4 text-emerald-400" />
-              Web Dashboard &amp; CLI Tool Are Live-Synced
-            </div>
-            <p className="text-sm text-ink-muted">
-              Click <strong className="text-ink-primary">New MicroVM Sandbox</strong> above, or run this CLI command in your Mac terminal and watch the new VM appear here automatically:
-            </p>
-          </div>
-          <div className="flex items-center gap-2 bg-bg-base border border-rule-frame rounded-sm px-3 py-2 font-mono text-xs shrink-0 max-w-full overflow-x-auto">
-            <code className="text-emerald-400 whitespace-nowrap">{cliDeployCmd}</code>
-            <button
-              type="button"
-              onClick={handleCopyCli}
-              className="btn-secondary px-2.5 py-1 min-h-[30px] text-xs shrink-0"
-            >
-              {copiedCli ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
       {/* Overview Stat Cards */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="card p-5">
-          <div className="text-xs text-ink-muted uppercase tracking-wider font-mono">Total Sandboxes</div>
-          <div className="text-3xl font-bold text-ink-primary mt-1">{sandboxes?.length ?? 0}</div>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="card p-5 space-y-1">
+          <div className="text-xs text-ink-muted uppercase tracking-wider font-mono">
+            Total Sandboxes
+          </div>
+          <div className="text-3xl font-bold text-ink-primary">{sandboxes?.length ?? 0}</div>
         </div>
-        <div className="card p-5">
-          <div className="text-xs text-ink-muted uppercase tracking-wider font-mono">Active &amp; Running</div>
-          <div className="text-3xl font-bold text-emerald-400 mt-1">{runningCount}</div>
+        <div className="card p-5 space-y-1">
+          <div className="text-xs text-ink-muted uppercase tracking-wider font-mono">
+            Active &amp; Running
+          </div>
+          <div className="text-3xl font-bold text-emerald-400">{runningCount}</div>
         </div>
-        <div className="card p-5">
-          <div className="text-xs text-ink-muted uppercase tracking-wider font-mono">Killswitch Frozen</div>
-          <div className="text-3xl font-bold text-ink-primary mt-1">{frozenCount}</div>
+        <div className="card p-5 space-y-1">
+          <div className="text-xs text-ink-muted uppercase tracking-wider font-mono">
+            Killswitch Frozen
+          </div>
+          <div className="text-3xl font-bold text-ink-primary">{frozenCount}</div>
         </div>
-        <div className="card p-5">
-          <div className="text-xs text-ink-muted uppercase tracking-wider font-mono">Total API Spend</div>
-          <div className="text-3xl font-bold font-mono text-ink-primary mt-1">${totalCost.toFixed(4)}</div>
+        <div className="card p-5 space-y-1">
+          <div className="text-xs text-ink-muted uppercase tracking-wider font-mono">
+            Total API Spend
+          </div>
+          <div className="text-3xl font-bold font-mono text-ink-primary">
+            ${totalCost.toFixed(4)}
+          </div>
         </div>
       </div>
 
-      {/* Host Status Notice if zero hosts */}
-      {!hosts?.length && !isLoading && (
-        <div className="card p-5 border-white/25 bg-surface-elevated flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <Server className="w-8 h-8 text-ink-primary shrink-0" />
-            <div>
-              <h3 className="font-semibold text-base text-ink-primary">No KVM host node registered</h3>
-              <p className="text-sm text-ink-muted">Register a KVM node in Settings or run `./sandboxctl host init`.</p>
+      {/* Compact CLI Live Sync Bar */}
+      <div className="card px-5 py-4 bg-surface-elevated/50 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center shrink-0">
+            <Terminal className="w-4 h-4 text-emerald-400" />
+          </div>
+          <div>
+            <div className="text-sm font-semibold text-ink-primary">CLI Live-Sync Enabled</div>
+            <div className="text-xs text-ink-muted">
+              Deploy from terminal and watch the new microVM appear below automatically:
             </div>
           </div>
-          <Link to="/settings" className="btn-secondary">
+        </div>
+
+        <div className="flex items-center gap-2 bg-bg-base border border-rule-frame rounded-lg px-3 py-2 font-mono text-xs max-w-full overflow-x-auto">
+          <code className="text-emerald-400 whitespace-nowrap">{cliDeployCmd}</code>
+          <button
+            type="button"
+            onClick={handleCopyCli}
+            className="btn-secondary px-2.5 py-1 min-h-[30px] text-xs shrink-0"
+            title="Copy CLI command"
+          >
+            {copiedCli ? (
+              <Check className="w-3.5 h-3.5 text-emerald-400" />
+            ) : (
+              <Copy className="w-3.5 h-3.5" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Host Status Notice */}
+      {!hosts?.length && !isLoading && (
+        <div className="card p-5 border-white/20 bg-surface-elevated/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <Server className="w-7 h-7 text-ink-primary shrink-0" />
+            <div>
+              <h3 className="font-semibold text-base text-ink-primary">
+                No KVM host node registered
+              </h3>
+              <p className="text-sm text-ink-muted">
+                Register a KVM node in Settings or run{' '}
+                <code className="font-mono text-ink-primary">./sandboxctl host init</code>.
+              </p>
+            </div>
+          </div>
+          <Link to="/settings" className="btn-secondary shrink-0">
             Register Host in Settings
           </Link>
         </div>
@@ -262,9 +286,9 @@ export function Dashboard() {
           <Spinner />
         </div>
       ) : sandboxes?.length === 0 ? (
-        <div className="card p-12 text-center border-dashed space-y-4">
-          <Terminal className="w-12 h-12 text-ink-muted mx-auto" />
-          <h3 className="text-xl font-semibold text-ink-primary">No sandboxes yet</h3>
+        <div className="card p-14 text-center border-dashed space-y-4">
+          <Terminal className="w-10 h-10 text-ink-muted mx-auto" />
+          <h3 className="text-lg font-semibold text-ink-primary">No sandboxes yet</h3>
           <p className="text-ink-muted max-w-md mx-auto text-sm">
             Create a Firecracker microVM to test AI agent isolation and automatic cost limits.
           </p>
@@ -283,11 +307,14 @@ export function Dashboard() {
               <div
                 key={sb.id}
                 className={`card p-5 flex flex-col justify-between transition-all ${
-                  isFrozen ? 'border-white/35 bg-surface-elevated/40' : 'hover:border-white/30'
+                  isFrozen
+                    ? 'border-white/30 bg-surface-elevated/40'
+                    : 'hover:border-white/25'
                 }`}
               >
-                <div>
-                  <div className="flex items-start justify-between gap-2 mb-3">
+                <div className="space-y-4">
+                  {/* Card Header */}
+                  <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <Link
@@ -297,58 +324,63 @@ export function Dashboard() {
                           {sb.name}
                         </Link>
                         {sb.is_demo && (
-                          <span className="text-xs font-mono font-medium px-2 py-0.5 bg-surface-elevated text-ink-muted border border-rule-frame rounded-sm shrink-0">
+                          <span className="text-[11px] font-mono px-2 py-0.5 bg-surface-elevated text-ink-muted border border-rule-frame rounded-full shrink-0">
                             DEMO
                           </span>
                         )}
                       </div>
-                      <div className="text-xs text-ink-muted font-mono mt-0.5">{sb.id}</div>
+                      <div className="text-xs text-ink-muted font-mono mt-0.5 truncate">
+                        {sb.id}
+                      </div>
                     </div>
                     <StatusBadge state={sb.state} />
                   </div>
 
                   {/* Frozen Callout */}
                   {isFrozen && (
-                    <div className="mb-4 p-3 rounded-sm bg-bg-base border border-white/25 text-xs text-ink-muted">
+                    <div className="p-3 rounded-lg bg-bg-base/80 border border-white/20 text-xs text-ink-muted">
                       <div className="font-semibold flex items-center gap-1.5 text-ink-primary">
-                        <Zap className="w-4 h-4 text-emerald-400 shrink-0" /> Killswitch Triggered
+                        <Zap className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        Killswitch Triggered
                       </div>
                       <div className="mt-1 leading-snug">
                         {sb.trip_reason || 'Cost limit reached'}
-                        {sb.trip_to_pause_latency_ms ? ` (Paused in ${sb.trip_to_pause_latency_ms.toFixed(1)}ms)` : ''}
+                        {sb.trip_to_pause_latency_ms
+                          ? ` (Paused in ${sb.trip_to_pause_latency_ms.toFixed(1)}ms)`
+                          : ''}
                       </div>
                     </div>
                   )}
 
                   {/* Specs */}
-                  <div className="flex items-center gap-4 text-xs text-ink-muted mb-4 pb-3 border-b border-rule-frame font-mono">
+                  <div className="flex items-center gap-4 text-xs text-ink-muted pb-3 border-b border-rule-frame/70 font-mono">
                     <span className="flex items-center gap-1.5">
-                      <Cpu className="w-4 h-4 text-ink-primary" /> {sb.vcpu_count} vCPU
+                      <Cpu className="w-3.5 h-3.5 text-ink-primary" /> {sb.vcpu_count} vCPU
                     </span>
                     <span className="flex items-center gap-1.5">
-                      <Layers className="w-4 h-4 text-ink-primary" /> {sb.mem_size_mb} MB RAM
+                      <Layers className="w-3.5 h-3.5 text-ink-primary" /> {sb.mem_size_mb} MB RAM
                     </span>
                   </div>
 
                   {/* Spend & Tokens */}
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-ink-muted">Money Spent:</span>
-                      <span className="font-mono font-semibold text-ink-primary">
-                        ${(sb.total_cost_usd || 0).toFixed(4)} USD
+                  <div className="grid grid-cols-2 gap-3 text-xs">
+                    <div className="p-2.5 rounded-lg bg-bg-base/60 border border-rule-frame/50">
+                      <span className="text-ink-muted block">Money Spent</span>
+                      <span className="font-mono font-semibold text-sm text-ink-primary mt-0.5 block">
+                        ${(sb.total_cost_usd || 0).toFixed(4)}
                       </span>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-ink-muted">Tokens Metered:</span>
-                      <span className="font-mono text-ink-primary">
-                        {(sb.total_tokens || 0).toLocaleString()} ({sb.total_requests || 0} calls)
+                    <div className="p-2.5 rounded-lg bg-bg-base/60 border border-rule-frame/50">
+                      <span className="text-ink-muted block">Tokens Metered</span>
+                      <span className="font-mono font-semibold text-sm text-ink-primary mt-0.5 block">
+                        {(sb.total_tokens || 0).toLocaleString()}
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* Clear Direct Actions */}
-                <div className="mt-5 pt-4 border-t border-rule-frame space-y-2.5">
+                {/* Card Actions */}
+                <div className="mt-5 pt-4 border-t border-rule-frame/70 space-y-2.5">
                   <div className="flex flex-wrap gap-2">
                     {isRunning && (
                       <>
@@ -356,7 +388,7 @@ export function Dashboard() {
                           type="button"
                           disabled={isBusy}
                           onClick={(e) => handleRunScenario(e, sb, 'loop')}
-                          className="btn-secondary flex-1 justify-center text-xs px-3 py-2 min-h-[36px]"
+                          className="btn-secondary flex-1 text-xs px-3 py-2 min-h-[36px]"
                         >
                           <Zap className="w-3.5 h-3.5 text-emerald-400" /> Run Rogue Loop
                         </button>
@@ -364,7 +396,7 @@ export function Dashboard() {
                           type="button"
                           disabled={isBusy}
                           onClick={(e) => handlePause(e, sb)}
-                          className="btn-secondary justify-center text-xs px-3 py-2 min-h-[36px]"
+                          className="btn-secondary text-xs px-3 py-2 min-h-[36px]"
                           title="Pause MicroVM"
                         >
                           <Pause className="w-3.5 h-3.5" /> Pause
@@ -377,7 +409,7 @@ export function Dashboard() {
                         type="button"
                         disabled={isBusy}
                         onClick={(e) => handleResume(e, sb)}
-                        className="btn-secondary flex-1 justify-center text-xs px-3 py-2 min-h-[36px] text-emerald-400 border-emerald-500/40"
+                        className="btn-secondary flex-1 text-xs px-3 py-2 min-h-[36px] text-emerald-400 border-emerald-500/35"
                       >
                         <Play className="w-3.5 h-3.5" /> Raise Cap (+$0.05) &amp; Resume
                       </button>
@@ -397,7 +429,7 @@ export function Dashboard() {
 
                   <Link
                     to={`/sandbox/${sb.id}`}
-                    className="btn-primary w-full justify-between text-xs px-3.5 py-2 min-h-[38px]"
+                    className="btn-primary w-full justify-between text-xs px-4 py-2 min-h-[38px]"
                   >
                     <span>Open Interactive VM Console &amp; Logs</span>
                     <ArrowRight className="w-4 h-4" />
@@ -411,13 +443,13 @@ export function Dashboard() {
 
       {/* Create Sandbox Modal */}
       {showCreateModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
-          <div className="card w-full max-w-lg p-6 space-y-5 shadow-2xl relative border-slate-500">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+          <div className="card w-full max-w-lg p-6 sm:p-7 space-y-5 shadow-2xl relative border-rule-frame">
             <button
               type="button"
               onClick={() => setShowCreateModal(false)}
               aria-label="Close modal"
-              className="absolute top-4 right-4 p-2 text-ink-muted hover:text-ink-primary rounded-sm hover:bg-surface-elevated"
+              className="absolute top-5 right-5 p-2 text-ink-muted hover:text-ink-primary rounded-lg hover:bg-surface-elevated transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -446,24 +478,23 @@ export function Dashboard() {
                 />
               </div>
 
-              {/* Resource Presets */}
               <div>
                 <label className="block text-sm text-ink-primary mb-1.5 font-medium">
                   2. Virtual Hardware Size
                 </label>
                 <div className="grid grid-cols-3 gap-2.5">
                   {[
-                    { id: 'mini', label: 'Small', spec: '1 vCPU • 512MB' },
-                    { id: 'standard', label: 'Standard', spec: '2 vCPU • 1GB' },
-                    { id: 'high', label: 'Large', spec: '4 vCPU • 2GB' },
+                    { id: 'mini', label: 'Small', spec: '1 vCPU · 512MB' },
+                    { id: 'standard', label: 'Standard', spec: '2 vCPU · 1GB' },
+                    { id: 'high', label: 'Large', spec: '4 vCPU · 2GB' },
                   ].map((item) => (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => setPreset(item.id as 'mini' | 'standard' | 'high')}
-                      className={`p-3 rounded-sm border text-left transition-all ${
+                      className={`p-3 rounded-lg border text-left transition-all ${
                         preset === item.id
-                          ? 'border-ink-primary bg-surface-elevated text-ink-primary'
+                          ? 'border-emerald-400/70 bg-emerald-500/10 text-ink-primary'
                           : 'border-rule-frame bg-bg-base/60 text-ink-muted hover:text-ink-primary'
                       }`}
                     >
@@ -474,7 +505,6 @@ export function Dashboard() {
                 </div>
               </div>
 
-              {/* Budget Limit */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-sm text-ink-primary mb-1.5 font-medium">
@@ -499,9 +529,11 @@ export function Dashboard() {
                   <select
                     className="input"
                     value={workloadScenario}
-                    onChange={(e) => setWorkloadScenario(e.target.value as 'loop' | 'burst' | 'safe' | 'idle')}
+                    onChange={(e) =>
+                      setWorkloadScenario(e.target.value as 'loop' | 'burst' | 'safe' | 'idle')
+                    }
                   >
-                    <option value="loop">Run Rogue Infinite Loop (Tests Auto-Freeze)</option>
+                    <option value="loop">Run Rogue Infinite Loop (Auto-Freeze)</option>
                     <option value="burst">Run Sudden Cost Surge</option>
                     <option value="safe">Run Safe Normal Task</option>
                     <option value="idle">Open Idle Linux Shell Only</option>
@@ -509,10 +541,11 @@ export function Dashboard() {
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-sm bg-bg-base border border-rule-frame text-xs text-ink-muted flex items-start gap-2.5">
+              <div className="p-3.5 rounded-lg bg-bg-base/80 border border-rule-frame/70 text-xs text-ink-muted flex items-start gap-2.5">
                 <Shield className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span>
-                  Your API keys are stored encrypted on the host and never enter the microVM. If spending reaches ${capUsd}, the VM pauses automatically.
+                  Your API keys are stored encrypted on the host and never enter the microVM. If
+                  spending reaches ${capUsd}, the VM pauses automatically.
                 </span>
               </div>
 

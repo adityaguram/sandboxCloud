@@ -4,93 +4,124 @@
 @tailwind utilities;
 
 @layer base {
-  * { box-sizing: border-box; }
-  
+  * {
+    box-sizing: border-box;
+  }
+
   html {
     background: var(--color-bg-base);
     color: var(--color-ink-primary);
     font-family: var(--font-body);
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
     background: var(--color-bg-base);
-    line-height: 1.55;
+    line-height: 1.6;
   }
 
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: var(--color-bg-base); }
-  ::-webkit-scrollbar-thumb { background: var(--color-rule-frame); border-radius: 4px; }
-  ::-webkit-scrollbar-thumb:hover { background: #3E4C63; }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-base);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-rule-frame);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-sm bg-ink-primary hover:bg-white 
-    text-bg-base font-semibold text-sm transition-colors duration-fast ease-mechanical shadow-sm
-    focus:outline-none focus:ring-2 focus:ring-white/60 focus:ring-offset-2 focus:ring-offset-bg-base
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg bg-ink-primary hover:bg-white
+    text-bg-base font-semibold text-sm transition-all duration-150 shadow-sm
+    focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-bg-base
     disabled:opacity-50 disabled:cursor-not-allowed;
   }
+
   .btn-secondary {
-    @apply inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-sm bg-surface-bulkhead border border-rule-frame 
-    text-ink-primary hover:bg-surface-elevated hover:border-white/40 font-medium text-sm transition-colors duration-fast ease-mechanical
-    focus:outline-none focus:ring-2 focus:ring-white/40
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg bg-surface-elevated/80 border border-rule-frame
+    text-ink-primary hover:bg-surface-elevated hover:border-white/25 font-medium text-sm transition-all duration-150
+    focus:outline-none focus:ring-2 focus:ring-white/30
     disabled:opacity-50 disabled:cursor-not-allowed;
   }
+
   .btn-danger {
-    @apply inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-sm bg-surface-elevated border border-white/30 
-    text-ink-primary hover:bg-ink-primary hover:text-bg-base font-semibold text-sm transition-all duration-fast ease-mechanical
-    focus:outline-none focus:ring-2 focus:ring-white/50;
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] rounded-lg bg-surface-elevated border border-white/20
+    text-ink-primary hover:bg-ink-primary hover:text-bg-base font-semibold text-sm transition-all duration-150
+    focus:outline-none focus:ring-2 focus:ring-white/40;
   }
+
   .card {
-    @apply bg-surface-bulkhead border border-rule-frame rounded-md shadow-bulkhead;
+    @apply bg-surface-bulkhead/95 border border-rule-frame/80 rounded-xl shadow-bulkhead;
   }
+
   .input {
-    @apply w-full bg-bg-base border border-rule-frame rounded-sm px-3.5 py-2.5 min-h-[42px] text-ink-primary text-sm 
-    placeholder:text-ink-muted/70 focus:outline-none focus:border-ink-primary transition-colors;
+    @apply w-full bg-bg-base border border-rule-frame rounded-lg px-3.5 py-2.5 min-h-[42px] text-ink-primary text-sm
+    placeholder:text-ink-muted/60 focus:outline-none focus:border-emerald-400/70 focus:ring-1 focus:ring-emerald-400/40 transition-all;
   }
+
   .meter-bar {
-    @apply w-full h-2.5 bg-bg-base rounded-full overflow-hidden border border-rule-frame;
+    @apply w-full h-2 bg-bg-base rounded-full overflow-hidden border border-rule-frame/70;
   }
+
   .meter-fill {
-    @apply h-full transition-all duration-300;
+    @apply h-full transition-all duration-300 rounded-full;
   }
+
   .badge-running {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-mono font-semibold 
-    bg-emerald-500/15 text-emerald-400 border border-emerald-500/35;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium
+    bg-emerald-500/10 text-emerald-400 border border-emerald-500/25;
   }
+
   .badge-frozen {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-mono font-semibold 
-    bg-white/10 text-ink-primary border border-white/35;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium
+    bg-white/10 text-ink-primary border border-white/25;
   }
+
   .badge-stopped {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-mono font-medium 
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium
     bg-surface-elevated text-ink-muted border border-rule-frame;
   }
+
   .badge-creating {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-mono font-medium 
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium
     bg-surface-elevated text-ink-primary border border-rule-frame;
   }
+
   .badge-error {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm text-xs font-mono font-semibold 
-    bg-white/15 text-ink-primary border border-white/40;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-medium
+    bg-white/15 text-ink-primary border border-white/30;
   }
 }
 
 /* xterm.js overrides */
-.xterm-viewport { background: transparent !important; }
-.xterm { padding: 12px; }
-.terminal-container { position: relative; height: 100%; }
+.xterm-viewport {
+  background: transparent !important;
+}
+.xterm {
+  padding: 12px;
+}
+.terminal-container {
+  position: relative;
+  height: 100%;
+}
 
 /* Frozen overlay */
 .frozen-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(248, 250, 252, 0.04);
-  border: 2px solid rgba(248, 250, 252, 0.35);
+  background: rgba(248, 250, 252, 0.03);
+  border: 1.5px solid rgba(248, 250, 252, 0.25);
   border-radius: var(--radius-md);
   pointer-events: none;
   z-index: 10;

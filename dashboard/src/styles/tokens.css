@@ -1,40 +1,37 @@
 /**
- * Design Tokens — Cloud Sandbox (Strict 3-Color System)
- * 1. Dark Obsidian Neutrals (#090B10 / #121620 / #2A3244)
- * 2. Chalk White & Soft Steel Ink (#F8FAFC / #A8B3C5)
- * 3. Single Emerald Accent (#10B981)
+ * Design Tokens — Cloud Sandbox (Clean Dark System)
  */
 
 :root {
   /* Colours */
-  --color-bg-base: #090B10;
-  --color-surface-bulkhead: #121620;
-  --color-surface-elevated: #1A202E;
-  --color-rule-frame: #2A3244;
-  --color-ink-primary: #F8FAFC;
-  --color-ink-muted: #A8B3C5;
-  --color-accent: #10B981;
+  --color-bg-base: #07090e;
+  --color-surface-bulkhead: #0f131c;
+  --color-surface-elevated: #161c28;
+  --color-rule-frame: #232c3d;
+  --color-ink-primary: #f8fafc;
+  --color-ink-muted: #94a3b8;
+  --color-accent: #10b981;
 
-  /* Compatibility mappings kept inside 3-color palette */
-  --color-signal-hazard: #F8FAFC;
-  --color-signal-breach: #F8FAFC;
+  /* Compatibility mappings */
+  --color-signal-hazard: #f8fafc;
+  --color-signal-breach: #f8fafc;
 
   /* Typography Families */
   --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fragment Mono', monospace;
 
-  /* Typography Scale (Accessible minimum 12px) */
-  --text-2xs: 0.75rem;       /* 12px */
-  --text-xs: 0.8125rem;      /* 13px */
-  --text-sm: 0.9375rem;      /* 15px */
-  --text-base: 1rem;         /* 16px */
-  --text-lg: 1.25rem;        /* 20px */
-  --text-xl: 1.5625rem;      /* 25px */
-  --text-2xl: 1.953rem;      /* 31.25px */
+  /* Typography Scale */
+  --text-2xs: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
   --text-display: clamp(2rem, 1.5rem + 2.5vw, 2.75rem);
 
-  /* 4px Base Spacing */
+  /* Spacing */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -46,10 +43,10 @@
   --space-12: 3rem;
   --space-16: 4rem;
 
-  /* Shape & Radii */
+  /* Modern Soft Radii */
   --radius-none: 0px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
   --radius-full: 9999px;
 
   /* Structural Rule Weights */
@@ -57,10 +54,10 @@
   --rule-focus: 2px;
 
   /* Shadows */
-  --shadow-bulkhead: 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+  --shadow-bulkhead: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
 
   /* Motion */
-  --motion-fast: 120ms;
+  --motion-fast: 150ms;
   --motion-normal: 240ms;
   --motion-slow: 480ms;
   --ease-mechanical: cubic-bezier(0.16, 1, 0.3, 1);

@@ -124,7 +124,7 @@ export function SandboxDetail() {
 
   if (isLoading || !sandbox) {
     return (
-      <div className="flex justify-center p-12">
+      <div className="flex justify-center py-20">
         <Spinner />
       </div>
     )
@@ -146,25 +146,28 @@ export function SandboxDetail() {
   return (
     <div className="min-h-[calc(100vh-64px)] flex flex-col lg:flex-row bg-bg-base">
       {/* Sidebar: Meters & Controls */}
-      <aside className="w-full lg:w-96 shrink-0 border-b lg:border-b-0 lg:border-r border-rule-frame bg-surface-bulkhead flex flex-col">
-        <div className="p-5 border-b border-rule-frame space-y-3">
+      <aside className="w-full lg:w-96 shrink-0 border-b lg:border-b-0 lg:border-r border-rule-frame/70 bg-surface-bulkhead/90 flex flex-col">
+        <div className="p-6 border-b border-rule-frame/70 space-y-3.5">
           <Link
             to="/dashboard"
-            className="inline-flex items-center gap-1.5 text-sm text-ink-muted hover:text-ink-primary font-medium"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-muted hover:text-ink-primary transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" /> Back to Fleet Dashboard
+            <ArrowLeft className="w-3.5 h-3.5" /> Back to Fleet Dashboard
           </Link>
 
-          <div className="flex items-center justify-between gap-2">
-            <h1 className="font-display font-bold text-xl text-ink-primary truncate">{sandbox.name}</h1>
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="font-display font-bold text-xl tracking-tight text-ink-primary truncate">
+              {sandbox.name}
+            </h1>
             <StatusBadge state={state} />
           </div>
-          <div className="text-xs text-ink-muted font-mono">
-            VM ID: {id} · {sandbox.vcpu_count} vCPU · {sandbox.mem_size_mb} MB
+
+          <div className="text-xs text-ink-muted font-mono bg-bg-base/70 border border-rule-frame/60 rounded-lg px-3 py-2">
+            {id} · {sandbox.vcpu_count} vCPU · {sandbox.mem_size_mb} MB
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 space-y-6">
+        <div className="flex-1 overflow-y-auto p-6 space-y-6">
           {/* Primary Controls */}
           <div className="space-y-2.5">
             <div className="text-xs font-mono uppercase tracking-wider text-ink-muted">
@@ -176,7 +179,7 @@ export function SandboxDetail() {
                   type="button"
                   onClick={() => pauseMut.mutate()}
                   disabled={pauseMut.isPending}
-                  className="btn-secondary flex-1 justify-center"
+                  className="btn-secondary flex-1"
                 >
                   <Square className="w-4 h-4" /> Pause VM
                 </button>
@@ -186,7 +189,7 @@ export function SandboxDetail() {
                   type="button"
                   onClick={handleResume}
                   disabled={resumeMut.isPending}
-                  className="btn-primary flex-1 justify-center"
+                  className="btn-primary flex-1"
                 >
                   <Play className="w-4 h-4" /> Raise Cap &amp; Resume
                 </button>
@@ -208,16 +211,18 @@ export function SandboxDetail() {
 
           {/* Frozen Killswitch Explanation Banner */}
           {isFrozen && (
-            <div className="p-4 rounded-sm bg-surface-elevated border border-white/30 space-y-1.5">
+            <div className="p-4 rounded-xl bg-surface-elevated/80 border border-white/25 space-y-1.5">
               <div className="flex items-center gap-2 text-ink-primary font-semibold text-sm">
-                <Zap className="w-4 h-4 text-emerald-400 shrink-0" /> Killswitch Stopped This VM
+                <Zap className="w-4 h-4 text-emerald-400 shrink-0" />
+                Killswitch Stopped This VM
               </div>
-              <div className="text-sm text-ink-muted leading-snug">
+              <div className="text-xs text-ink-muted leading-relaxed">
                 {sandbox.trip_reason || 'Spending limit reached.'}
               </div>
               {sandbox.trip_to_pause_latency_ms && (
                 <div className="text-xs text-emerald-400 flex items-center gap-1.5 font-mono pt-1">
-                  <Clock className="w-3.5 h-3.5" /> Freeze Latency: {sandbox.trip_to_pause_latency_ms.toFixed(1)}ms
+                  <Clock className="w-3.5 h-3.5" />
+                  Freeze Latency: {sandbox.trip_to_pause_latency_ms.toFixed(1)}ms
                 </div>
               )}
             </div>
@@ -228,66 +233,65 @@ export function SandboxDetail() {
             <h2 className="text-xs font-mono font-semibold text-ink-muted uppercase tracking-wider">
               Spending Limit &amp; Resource Gauges
             </h2>
-            <MeterBar
-              label="Money Spent (USD)"
-              value={cost}
-              max={maxCostUsd}
-              color="success"
-            />
-            <MeterBar
-              label="Tokens Used"
-              value={tokens}
-              max={10_000}
-              color="accent"
-            />
-            <MeterBar
-              label="Memory (RAM)"
-              value={memMb}
-              max={sandbox.mem_size_mb}
-              unit="MB"
-              color="warning"
-            />
 
-            <div className="flex justify-between text-sm text-ink-muted py-1.5 border-b border-rule-frame">
-              <span className="flex items-center gap-1.5">
-                <Cpu className="w-4 h-4 text-ink-primary" /> CPU Time
-              </span>
-              <span className="font-mono text-ink-primary font-medium">{cpuS.toFixed(2)}s</span>
+            <div className="space-y-4 p-4 rounded-xl bg-bg-base/60 border border-rule-frame/60">
+              <MeterBar label="Money Spent (USD)" value={cost} max={maxCostUsd} color="success" />
+              <MeterBar label="Tokens Used" value={tokens} max={10_000} color="accent" />
+              <MeterBar
+                label="Memory (RAM)"
+                value={memMb}
+                max={sandbox.mem_size_mb}
+                unit="MB"
+                color="warning"
+              />
             </div>
-            <div className="flex justify-between text-sm text-ink-muted py-1.5 border-b border-rule-frame">
-              <span className="flex items-center gap-1.5">
-                <Activity className="w-4 h-4 text-emerald-400" /> API Calls
-              </span>
-              <span className="font-mono text-ink-primary font-medium">{sandbox.total_requests} calls</span>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div className="p-3 rounded-xl bg-bg-base/60 border border-rule-frame/60">
+                <div className="flex items-center gap-1.5 text-xs text-ink-muted">
+                  <Cpu className="w-3.5 h-3.5 text-ink-primary" /> CPU Time
+                </div>
+                <div className="font-mono text-sm font-semibold text-ink-primary mt-1">
+                  {cpuS.toFixed(2)}s
+                </div>
+              </div>
+              <div className="p-3 rounded-xl bg-bg-base/60 border border-rule-frame/60">
+                <div className="flex items-center gap-1.5 text-xs text-ink-muted">
+                  <Activity className="w-3.5 h-3.5 text-emerald-400" /> API Calls
+                </div>
+                <div className="font-mono text-sm font-semibold text-ink-primary mt-1">
+                  {sandbox.total_requests} calls
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </aside>
 
       {/* Main Console Area */}
-      <div className="flex-1 flex flex-col min-w-0 p-4 sm:p-6 space-y-4">
-        {/* User-Friendly Quick Actions & Workload Toolbar */}
-        <div className="card p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex-1 flex flex-col min-w-0 p-5 sm:p-6 lg:p-8 space-y-5">
+        {/* Quick Actions & Workload Toolbar */}
+        <div className="card p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="text-sm font-semibold text-ink-primary flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-emerald-400" />
                 Run Tests or Linux Commands Inside This MicroVM
               </h2>
               <p className="text-xs text-ink-muted mt-0.5">
-                Start a simulated AI agent workload to test the killswitch, or run inspect commands inside the guest VM.
+                Trigger an AI agent workload to test the killswitch, or inspect the guest VM.
               </p>
             </div>
 
-            {/* Tab toggle between Clean Log Stream and Xterm */}
-            <div className="flex border border-rule-frame rounded-sm overflow-hidden text-xs font-mono">
+            {/* Segmented Tab Toggle */}
+            <div className="inline-flex p-1 bg-bg-base border border-rule-frame rounded-lg text-xs font-mono">
               <button
                 type="button"
                 onClick={() => setViewTab('logs')}
-                className={`px-3 py-1.5 ${
+                className={`px-3 py-1.5 rounded-md transition-all ${
                   viewTab === 'logs'
-                    ? 'bg-ink-primary text-bg-base font-semibold'
-                    : 'bg-bg-base text-ink-muted hover:text-ink-primary'
+                    ? 'bg-ink-primary text-bg-base font-semibold shadow-sm'
+                    : 'text-ink-muted hover:text-ink-primary'
                 }`}
               >
                 Live Log Stream
@@ -295,10 +299,10 @@ export function SandboxDetail() {
               <button
                 type="button"
                 onClick={() => setViewTab('pty')}
-                className={`px-3 py-1.5 ${
+                className={`px-3 py-1.5 rounded-md transition-all ${
                   viewTab === 'pty'
-                    ? 'bg-ink-primary text-bg-base font-semibold'
-                    : 'bg-bg-base text-ink-muted hover:text-ink-primary'
+                    ? 'bg-ink-primary text-bg-base font-semibold shadow-sm'
+                    : 'text-ink-muted hover:text-ink-primary'
                 }`}
               >
                 Interactive Shell
@@ -306,62 +310,67 @@ export function SandboxDetail() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <button
-              type="button"
-              disabled={!isRunning || runMut.isPending}
-              onClick={() => runMut.mutate('loop')}
-              className="btn-secondary text-xs px-3 py-1.5 min-h-[34px]"
-            >
-              <Zap className="w-3.5 h-3.5 text-emerald-400" /> Run Rogue Loop
-            </button>
-            <button
-              type="button"
-              disabled={!isRunning || runMut.isPending}
-              onClick={() => runMut.mutate('burst')}
-              className="btn-secondary text-xs px-3 py-1.5 min-h-[34px]"
-            >
-              <Activity className="w-3.5 h-3.5 text-ink-primary" /> Run Cost Surge
-            </button>
-            <button
-              type="button"
-              disabled={!isRunning || runMut.isPending}
-              onClick={() => runMut.mutate('safe')}
-              className="btn-secondary text-xs px-3 py-1.5 min-h-[34px]"
-            >
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Run Safe Task
-            </button>
-
-            <span className="hidden sm:inline text-rule-frame mx-1">|</span>
-
-            {['status', 'ps aux', 'cat rogue_agent.py', 'uname -a', 'help'].map((cmd) => (
+          {/* Workloads & Quick Commands */}
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 pt-3 border-t border-rule-frame/60">
+            <div className="flex flex-wrap items-center gap-2">
               <button
-                key={cmd}
                 type="button"
-                disabled={execBusy}
-                onClick={() => {
-                  setViewTab('logs')
-                  runShellCommand(cmd)
-                }}
-                className="px-2.5 py-1.5 rounded-sm bg-bg-base border border-rule-frame text-xs font-mono text-ink-muted hover:text-ink-primary hover:border-white/40"
+                disabled={!isRunning || runMut.isPending}
+                onClick={() => runMut.mutate('loop')}
+                className="btn-secondary text-xs px-3 py-1.5 min-h-[34px]"
               >
-                $ {cmd}
+                <Zap className="w-3.5 h-3.5 text-emerald-400" /> Run Rogue Loop
               </button>
-            ))}
+              <button
+                type="button"
+                disabled={!isRunning || runMut.isPending}
+                onClick={() => runMut.mutate('burst')}
+                className="btn-secondary text-xs px-3 py-1.5 min-h-[34px]"
+              >
+                <Activity className="w-3.5 h-3.5 text-ink-primary" /> Run Cost Surge
+              </button>
+              <button
+                type="button"
+                disabled={!isRunning || runMut.isPending}
+                onClick={() => runMut.mutate('safe')}
+                className="btn-secondary text-xs px-3 py-1.5 min-h-[34px]"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Run Safe Task
+              </button>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {['status', 'ps aux', 'cat rogue_agent.py', 'uname -a', 'help'].map((cmd) => (
+                <button
+                  key={cmd}
+                  type="button"
+                  disabled={execBusy}
+                  onClick={() => {
+                    setViewTab('logs')
+                    runShellCommand(cmd)
+                  }}
+                  className="px-2.5 py-1.5 rounded-lg bg-bg-base/80 border border-rule-frame/80 text-xs font-mono text-ink-muted hover:text-ink-primary hover:border-white/30 transition-colors"
+                >
+                  $ {cmd}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Terminal Viewport */}
-        <div className="flex-1 min-h-[420px] card p-0 overflow-hidden flex flex-col bg-[#090B10]">
+        <div className="flex-1 min-h-[440px] card p-0 overflow-hidden flex flex-col bg-[#07090E]">
           {viewTab === 'logs' ? (
             <>
               <div
                 ref={logContainerRef}
-                className="flex-1 p-4 font-mono text-sm overflow-y-auto space-y-2 max-h-[540px]"
+                className="flex-1 p-5 font-mono text-sm overflow-y-auto space-y-2 max-h-[540px]"
               >
                 {logs.map((log, i) => (
-                  <div key={i} className="leading-relaxed flex items-start gap-2.5">
-                    <span className="text-ink-muted text-xs shrink-0 pt-0.5 select-none">{log.time}</span>
+                  <div key={i} className="leading-relaxed flex items-start gap-3">
+                    <span className="text-ink-muted/70 text-xs shrink-0 pt-0.5 select-none">
+                      {log.time}
+                    </span>
                     <span
                       className={
                         log.type === 'cmd'
@@ -391,9 +400,9 @@ export function SandboxDetail() {
                   e.preventDefault()
                   runShellCommand(shellInput)
                 }}
-                className="p-3 bg-surface-bulkhead border-t border-rule-frame flex gap-2"
+                className="p-3.5 bg-surface-bulkhead/90 border-t border-rule-frame/70 flex items-center gap-2.5"
               >
-                <div className="flex items-center px-2 font-mono text-sm text-emerald-400 shrink-0">
+                <div className="hidden sm:flex items-center px-2 font-mono text-xs text-emerald-400 shrink-0">
                   root@microvm:~#
                 </div>
                 <input
@@ -401,15 +410,19 @@ export function SandboxDetail() {
                   value={shellInput}
                   onChange={(e) => setShellInput(e.target.value)}
                   placeholder="Type a command (e.g. status, ps aux, cat rogue_agent.py, help)..."
-                  className="input flex-1 font-mono"
+                  className="input flex-1 font-mono text-xs sm:text-sm"
                 />
-                <button type="submit" disabled={execBusy || !shellInput.trim()} className="btn-primary px-4">
+                <button
+                  type="submit"
+                  disabled={execBusy || !shellInput.trim()}
+                  className="btn-primary px-4 shrink-0"
+                >
                   <Send className="w-4 h-4" /> Run
                 </button>
               </form>
             </>
           ) : (
-            <div className="flex-1 min-h-[460px] p-2">
+            <div className="flex-1 min-h-[460px] p-3">
               <XTerminal sandboxId={id!} frozen={isFrozen} />
             </div>
           )}
